@@ -1,0 +1,2796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - KIKKI CLOTHING | Premium Fashion Collection</title>
+    <meta name="description" content="Shop the latest fashion trends at KIKKI CLOTHING. Browse our premium collection of men's and women's apparel, accessories, and more.">
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="shop-styles.css" rel="stylesheet">
+</head>
+<style>
+    /* =============================================================================
+   KIKKI CLOTHING - Shop Page Styles
+   ============================================================================= */
+
+:root {
+    --primary-color: #2c3e50;
+    --secondary-color: #e74c3c;
+    --accent-color: #f39c12;
+    --success-color: #27ae60;
+    --warning-color: #f1c40f;
+    --danger-color: #e74c3c;
+    --dark-color: #1a1a1a;
+    --light-color: #ecf0f1;
+    --gradient-primary: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    --gradient-secondary: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+    --gradient-accent: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+    --box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --box-shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+    --border-radius: 15px;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    color: var(--dark-color);
+    overflow-x: hidden;
+    padding-top: 80px;
+}
+
+/* =============================================================================
+   NAVIGATION
+   ============================================================================= */
+
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    padding: 1rem 0;
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    background: rgba(255, 255, 255, 0.98);
+    box-shadow: var(--box-shadow);
+    padding: 0.5rem 0;
+}
+
+.navbar-brand {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.brand-text {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    letter-spacing: 2px;
+}
+
+.brand-subtitle {
+    font-size: 0.7rem;
+    font-weight: 300;
+    color: var(--secondary-color);
+    letter-spacing: 3px;
+    margin-top: -5px;
+}
+
+.navbar-nav .nav-link {
+    font-weight: 500;
+    color: var(--dark-color);
+    margin: 0 1rem;
+    position: relative;
+    transition: var(--transition);
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: var(--secondary-color);
+    transition: var(--transition);
+    transform: translateX(-50%);
+}
+
+.navbar-nav .nav-link:hover::after,
+.navbar-nav .nav-link.active::after {
+    width: 80%;
+}
+
+.navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.nav-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-color);
+    text-decoration: none;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-icon:hover {
+    background: var(--light-color);
+    color: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.cart-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: var(--secondary-color);
+    color: white;
+    font-size: 0.7rem;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+
+/* =============================================================================
+   SHOP HEADER
+   ============================================================================= */
+
+.shop-header {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 4rem 0 2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.shop-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=1600') center/cover;
+    opacity: 0.1;
+    z-index: 0;
+}
+
+.shop-header .container {
+    position: relative;
+    z-index: 1;
+}
+
+.shop-title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.shop-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+.breadcrumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 25px;
+    padding: 0.5rem 1rem;
+    margin-bottom: 0;
+}
+
+.breadcrumb-item a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+}
+
+.breadcrumb-item.active {
+    color: white;
+}
+
+.shop-stats {
+    display: flex;
+    justify-content: space-around;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* =============================================================================
+   SHOP CONTROLS
+   ============================================================================= */
+
+.shop-controls {
+    border-bottom: 1px solid #eee;
+}
+
+.filter-tabs {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.filter-tab {
+    background: transparent;
+    border: 2px solid var(--light-color);
+    color: var(--dark-color);
+    padding: 10px 25px;
+    border-radius: 25px;
+    font-weight: 500;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.filter-tab.active,
+.filter-tab:hover {
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.shop-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    justify-content: flex-end;
+}
+
+.sort-dropdown select {
+    border: 2px solid var(--light-color);
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.sort-dropdown select:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.25);
+}
+
+.view-toggle {
+    display: flex;
+    border: 2px solid var(--light-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.view-btn {
+    background: white;
+    border: none;
+    padding: 8px 12px;
+    color: var(--dark-color);
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.view-btn.active,
+.view-btn:hover {
+    background: var(--secondary-color);
+    color: white;
+}
+
+/* =============================================================================
+   SIDEBAR
+   ============================================================================= */
+
+.shop-sidebar {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 2rem;
+    position: sticky;
+    top: 100px;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+
+.sidebar-widget {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #eee;
+}
+
+.sidebar-widget:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+.widget-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+/* Price Range */
+.price-range {
+    padding: 1rem 0;
+}
+
+.range-slider {
+    position: relative;
+    height: 6px;
+    background: var(--light-color);
+    border-radius: 3px;
+    margin-bottom: 2rem;
+}
+
+.slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: none;
+    pointer-events: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: all;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.slider::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--secondary-color);
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: all;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.price-inputs {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.price-field {
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--light-color);
+    border-radius: 8px;
+    padding: 8px 12px;
+    flex: 1;
+}
+
+.price-field span {
+    color: var(--secondary-color);
+    font-weight: 600;
+    margin-right: 5px;
+}
+
+.price-field input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-weight: 500;
+}
+
+.price-separator {
+    color: var(--dark-color);
+    font-weight: 600;
+}
+
+/* Size Options */
+.size-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.size-option {
+    position: relative;
+    cursor: pointer;
+}
+
+.size-option input {
+    display: none;
+}
+
+.size-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border: 2px solid var(--light-color);
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.size-option input:checked + .size-label {
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: white;
+}
+
+/* Color Options */
+.color-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.color-option {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    transition: var(--transition);
+}
+
+.color-option:hover {
+    transform: scale(1.1);
+}
+
+.color-option::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    border: 2px solid var(--secondary-color);
+    border-radius: 50%;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.color-option.selected::after {
+    opacity: 1;
+}
+
+/* Brand Options */
+.brand-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.brand-option {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 0;
+    transition: var(--transition);
+}
+
+.brand-option:hover {
+    color: var(--secondary-color);
+}
+
+.brand-option input {
+    display: none;
+}
+
+.checkmark {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--light-color);
+    border-radius: 4px;
+    margin-right: 12px;
+    position: relative;
+    transition: var(--transition);
+}
+
+.brand-option input:checked + .checkmark {
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+}
+
+.brand-option input:checked + .checkmark::after {
+    content: '\f00c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 12px;
+}
+
+/* Rating Options */
+.rating-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rating-option {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    padding: 8px 0;
+    transition: var(--transition);
+}
+
+.rating-option:hover {
+    color: var(--secondary-color);
+}
+
+.rating-option input {
+    margin-right: 12px;
+}
+
+.rating-option .stars {
+    color: var(--accent-color);
+    margin-right: 8px;
+}
+
+/* =============================================================================
+   PRODUCTS GRID
+   ============================================================================= */
+
+.products-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.results-info {
+    color: #666;
+    font-weight: 500;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.products-grid.list-view {
+    grid-template-columns: 1fr;
+}
+
+.product-card {
+    background: white;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--box-shadow-hover);
+}
+
+.product-image {
+    position: relative;
+    overflow: hidden;
+    height: 300px;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: var(--transition);
+}
+
+.product-card:hover .product-image img {
+    transform: scale(1.1);
+}
+
+.product-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.product-card:hover .product-overlay {
+    opacity: 1;
+}
+
+.product-action {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--dark-color);
+    transition: var(--transition);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.product-action:hover {
+    background: var(--secondary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.product-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--secondary-color);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    z-index: 2;
+}
+
+.product-badge.sale {
+    background: var(--danger-color);
+}
+
+.product-badge.new {
+    background: var(--success-color);
+}
+
+.product-badge.popular {
+    background: var(--accent-color);
+}
+
+.product-content {
+    padding: 1.5rem;
+}
+
+.product-category {
+    color: #999;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.product-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    line-height: 1.4;
+}
+
+.product-price {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.current-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+}
+
+.original-price {
+    font-size: 1rem;
+    color: #999;
+    text-decoration: line-through;
+}
+
+.product-rating {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 1rem;
+}
+
+.stars {
+    color: var(--accent-color);
+}
+
+.rating-text {
+    color: #666;
+    font-size: 0.9rem;
+}
+
+.product-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-add-cart {
+    flex: 1;
+    background: var(--gradient-secondary);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-add-cart:hover {
+    background: var(--secondary-color);
+    transform: translateY(-2px);
+}
+
+.btn-wishlist {
+    width: 45px;
+    height: 45px;
+    background: var(--light-color);
+    border: none;
+    border-radius: 8px;
+    color: var(--dark-color);
+    transition: var(--transition);
+}
+
+.btn-wishlist:hover {
+    background: var(--secondary-color);
+    color: white;
+}
+
+/* List View Styles */
+.products-grid.list-view .product-card {
+    display: flex;
+    align-items: center;
+}
+
+.products-grid.list-view .product-image {
+    width: 200px;
+    height: 200px;
+    flex-shrink: 0;
+}
+
+.products-grid.list-view .product-content {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.products-grid.list-view .product-info {
+    flex: 1;
+}
+
+.products-grid.list-view .product-actions {
+    flex-direction: column;
+    width: 150px;
+}
+
+/* =============================================================================
+   PAGINATION
+   ============================================================================= */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+}
+
+.page-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border: 2px solid var(--light-color);
+    border-radius: 8px;
+    color: var(--dark-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.page-link:hover,
+.page-item.active .page-link {
+    background: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: white;
+}
+
+/* =============================================================================
+   MODALS
+   ============================================================================= */
+
+.modal-content {
+    border-radius: var(--border-radius);
+    border: none;
+    box-shadow: var(--box-shadow-hover);
+}
+
+.modal-header {
+    background: var(--light-color);
+    border-bottom: 1px solid #ddd;
+    border-radius: var(--border-radius) var(--border-radius) 0 0;
+}
+
+.search-box {
+    position: relative;
+    display: flex;
+    gap: 10px;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 1rem;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-item:last-child {
+    border-bottom: none;
+}
+
+.cart-item-image {
+    width: 80px;
+    height: 80px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.cart-item-details h6 {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.cart-item-price {
+    color: var(--secondary-color);
+    font-weight: 600;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    background: white;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.quantity-btn:hover {
+    background: var(--secondary-color);
+    color: white;
+    border-color: var(--secondary-color);
+}
+
+/* =============================================================================
+   BUTTONS
+   ============================================================================= */
+
+.btn {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 12px 30px;
+    border: none;
+    transition: var(--transition);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: var(--transition);
+    transform: skewX(-45deg);
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn-primary {
+    background: var(--gradient-secondary);
+    border: 2px solid transparent;
+}
+
+.btn-primary:hover {
+    background: var(--secondary-color);
+    transform: translateY(-3px);
+    box-shadow: var(--box-shadow-hover);
+}
+
+.btn-outline-primary {
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary-color);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: var(--box-shadow-hover);
+}
+
+.btn-outline-secondary {
+    color: var(--secondary-color);
+    border: 2px solid var(--secondary-color);
+    background: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background: var(--secondary-color);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* =============================================================================
+   BACK TO TOP
+   ============================================================================= */
+
+.back-to-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 50px;
+    height: 50px;
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.2rem;
+    cursor: pointer;
+    z-index: 1000;
+    transition: var(--transition);
+    opacity: 0;
+    visibility: hidden;
+}
+
+.back-to-top.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.back-to-top:hover {
+    background: var(--accent-color);
+    transform: translateY(-3px);
+}
+
+/* =============================================================================
+   LOADING STATES
+   ============================================================================= */
+
+.loading {
+    position: relative;
+    pointer-events: none;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid var(--secondary-color);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+    0% { transform: translate(-50%, -50%) rotate(0deg); }
+    100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* =============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================= */
+
+/* Tablets */
+@media (max-width: 1024px) {
+    .shop-title {
+        font-size: 2.5rem;
+    }
+    
+    .shop-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .stat-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+    }
+    
+    .shop-sidebar {
+        position: static;
+        margin-bottom: 2rem;
+    }
+}
+
+/* Mobile Phones */
+@media (max-width: 768px) {
+    body {
+        padding-top: 70px;
+    }
+    
+    .shop-header {
+        padding: 2rem 0 1rem;
+    }
+    
+    .shop-title {
+        font-size: 2rem;
+    }
+    
+    .shop-subtitle {
+        font-size: 1rem;
+    }
+    
+    .brand-text {
+        font-size: 1.5rem;
+    }
+    
+    .navbar-actions {
+        gap: 0.5rem;
+    }
+    
+    .nav-icon {
+        width: 35px;
+        height: 35px;
+    }
+    
+    .filter-tabs {
+        justify-content: center;
+    }
+    
+    .filter-tab {
+        padding: 8px 20px;
+        font-size: 0.9rem;
+    }
+    
+    .shop-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: stretch;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+    
+    .product-image {
+        height: 250px;
+    }
+    
+    .product-content {
+        padding: 1rem;
+    }
+    
+    .shop-sidebar {
+        padding: 1rem;
+    }
+    
+    .sidebar-widget {
+        margin-bottom: 1.5rem;
+        padding-bottom: 1.5rem;
+    }
+    
+    .size-options {
+        justify-content: center;
+    }
+    
+    .color-options {
+        justify-content: center;
+    }
+    
+    .back-to-top {
+        width: 45px;
+        height: 45px;
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
+/* Small Mobile Phones */
+@media (max-width: 480px) {
+    .shop-title {
+        font-size: 1.8rem;
+    }
+    
+    .brand-text {
+        font-size: 1.3rem;
+        letter-spacing: 1px;
+    }
+    
+    .brand-subtitle {
+        font-size: 0.6rem;
+        letter-spacing: 2px;
+    }
+    
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .product-image {
+        height: 200px;
+    }
+    
+    .filter-tabs {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .filter-tab {
+        width: 100%;
+        text-align: center;
+        margin: 0 0 10px 0;
+    }
+    
+    .shop-actions {
+        align-items: center;
+    }
+    
+    .view-toggle {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .sort-dropdown {
+        width: 100%;
+    }
+    
+    .sort-dropdown select {
+        width: 100%;
+    }
+}
+
+/* MacBook Specific Optimizations */
+@media (min-width: 1440px) and (max-width: 1680px) {
+    .container {
+        max-width: 1400px;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    }
+    
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+}
+
+/* High DPI Displays (Retina) */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .brand-text {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .navbar {
+        background: rgba(0, 0, 0, 0.95);
+    }
+    
+    .navbar-nav .nav-link {
+        color: white;
+    }
+    
+    .nav-icon {
+        color: white;
+    }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    .shop-controls,
+    .shop-sidebar,
+    .back-to-top {
+        display: none !important;
+    }
+    
+    .shop-header {
+        padding: 1rem 0;
+    }
+    
+    body {
+        color: black;
+        background: white;
+        padding-top: 0;
+    }
+    
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+}
+</style>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" id="mainNav">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="brand-text">KIKKI</span>
+                <span class="brand-subtitle">CLOTHING</span>
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#blog">Style Guide</a></li>
+                    <li class="nav-item"><a class="nav-link" href="index.html#contact">Contact</a></li>
+                </ul>
+                
+                <div class="navbar-actions">
+                    <a href="#" class="nav-icon" id="searchBtn"><i class="fas fa-search"></i></a>
+                    <a href="#" class="nav-icon" id="accountBtn"><i class="fas fa-user"></i></a>
+                    <a href="#" class="nav-icon" id="cartBtn">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Shop Header -->
+    <section class="shop-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <h1 class="shop-title">Shop Collection</h1>
+                    <p class="shop-subtitle">Discover our premium fashion pieces crafted for the modern trendsetter</p>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active">Shop</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="shop-stats">
+                        <div class="stat-item">
+                            <h3 class="stat-number" id="totalProducts">500+</h3>
+                            <p class="stat-label">Products</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 class="stat-number">50+</h3>
+                            <p class="stat-label">Brands</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3 class="stat-number">24/7</h3>
+                            <p class="stat-label">Support</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Filters & Controls -->
+    <section class="shop-controls py-4 bg-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <!-- Category Filters -->
+                    <div class="filter-tabs" data-aos="fade-up">
+                        <button class="filter-tab active" data-filter="all">All Products</button>
+                        <button class="filter-tab" data-filter="men">Men</button>
+                        <button class="filter-tab" data-filter="women">Women</button>
+                        <button class="filter-tab" data-filter="accessories">Accessories</button>
+                        <button class="filter-tab" data-filter="sale">Sale</button>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="shop-actions" data-aos="fade-up" data-aos-delay="200">
+                        <button class="btn btn-outline-primary me-2" id="filterToggle">
+                            <i class="fas fa-filter me-2"></i>Filters
+                        </button>
+                        <div class="sort-dropdown">
+                            <select class="form-select" id="sortSelect">
+                                <option value="default">Sort by Default</option>
+                                <option value="price-low">Price: Low to High</option>
+                                <option value="price-high">Price: High to Low</option>
+                                <option value="name">Name: A to Z</option>
+                                <option value="rating">Highest Rated</option>
+                                <option value="newest">Newest First</option>
+                            </select>
+                        </div>
+                        <div class="view-toggle ms-2">
+                            <button class="view-btn active" data-view="grid"><i class="fas fa-th"></i></button>
+                            <button class="view-btn" data-view="list"><i class="fas fa-list"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Shop Content -->
+    <section class="shop-content py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Sidebar Filters -->
+                <div class="col-lg-3">
+                    <div class="shop-sidebar" id="shopSidebar">
+                        <div class="sidebar-widget" data-aos="fade-up">
+                            <h5 class="widget-title">Price Range</h5>
+                            <div class="price-range">
+                                <div class="range-slider">
+                                    <input type="range" id="minPrice" min="0" max="500" value="0" class="slider">
+                                    <input type="range" id="maxPrice" min="0" max="500" value="500" class="slider">
+                                </div>
+                                <div class="price-inputs">
+                                    <div class="price-field">
+                                        <span>$</span>
+                                        <input type="number" id="minPriceInput" value="0" min="0" max="500">
+                                    </div>
+                                    <div class="price-separator">-</div>
+                                    <div class="price-field">
+                                        <span>$</span>
+                                        <input type="number" id="maxPriceInput" value="500" min="0" max="500">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget" data-aos="fade-up" data-aos-delay="100">
+                            <h5 class="widget-title">Size</h5>
+                            <div class="size-options">
+                                <label class="size-option">
+                                    <input type="checkbox" value="xs">
+                                    <span class="size-label">XS</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="checkbox" value="s">
+                                    <span class="size-label">S</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="checkbox" value="m">
+                                    <span class="size-label">M</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="checkbox" value="l">
+                                    <span class="size-label">L</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="checkbox" value="xl">
+                                    <span class="size-label">XL</span>
+                                </label>
+                                <label class="size-option">
+                                    <input type="checkbox" value="xxl">
+                                    <span class="size-label">XXL</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget" data-aos="fade-up" data-aos-delay="200">
+                            <h5 class="widget-title">Color</h5>
+                            <div class="color-options">
+                                <label class="color-option" style="background: #000000;" data-color="black" title="Black"></label>
+                                <label class="color-option" style="background: #ffffff; border: 1px solid #ddd;" data-color="white" title="White"></label>
+                                <label class="color-option" style="background: #e74c3c;" data-color="red" title="Red"></label>
+                                <label class="color-option" style="background: #3498db;" data-color="blue" title="Blue"></label>
+                                <label class="color-option" style="background: #2ecc71;" data-color="green" title="Green"></label>
+                                <label class="color-option" style="background: #f39c12;" data-color="yellow" title="Yellow"></label>
+                                <label class="color-option" style="background: #9b59b6;" data-color="purple" title="Purple"></label>
+                                <label class="color-option" style="background: #e67e22;" data-color="orange" title="Orange"></label>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget" data-aos="fade-up" data-aos-delay="300">
+                            <h5 class="widget-title">Brand</h5>
+                            <div class="brand-options">
+                                <label class="brand-option">
+                                    <input type="checkbox" value="kikki">
+                                    <span class="checkmark"></span>
+                                    KIKKI Original
+                                </label>
+                                <label class="brand-option">
+                                    <input type="checkbox" value="premium">
+                                    <span class="checkmark"></span>
+                                    Premium Collection
+                                </label>
+                                <label class="brand-option">
+                                    <input type="checkbox" value="casual">
+                                    <span class="checkmark"></span>
+                                    Casual Line
+                                </label>
+                                <label class="brand-option">
+                                    <input type="checkbox" value="formal">
+                                    <span class="checkmark"></span>
+                                    Formal Wear
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget" data-aos="fade-up" data-aos-delay="400">
+                            <h5 class="widget-title">Rating</h5>
+                            <div class="rating-options">
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="5">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <span>& Up</span>
+                                </label>
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="4">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span>& Up</span>
+                                </label>
+                                <label class="rating-option">
+                                    <input type="radio" name="rating" value="3">
+                                    <div class="stars">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                        <i class="far fa-star"></i>
+                                    </div>
+                                    <span>& Up</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget" data-aos="fade-up" data-aos-delay="500">
+                            <button class="btn btn-outline-secondary w-100 mb-3" id="clearFilters">
+                                <i class="fas fa-times me-2"></i>Clear All Filters
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Products Grid -->
+                <div class="col-lg-9">
+                    <div class="products-header mb-4">
+                        <div class="results-info" id="resultsInfo">
+                            <span>Showing <strong id="showingCount">1-12</strong> of <strong id="totalCount">48</strong> results</span>
+                        </div>
+                    </div>
+
+                    <div class="products-grid" id="productsGrid">
+                        <!-- Products will be loaded here dynamically -->
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav class="pagination-nav mt-5" data-aos="fade-up">
+                        <ul class="pagination justify-content-center" id="pagination">
+                            <!-- Pagination will be generated dynamically -->
+                        </ul>
+                    </nav>
+
+                    <!-- Load More Button -->
+                    <div class="text-center mt-4" data-aos="fade-up">
+                        <button class="btn btn-outline-primary btn-lg" id="loadMoreBtn">
+                            <i class="fas fa-plus me-2"></i>Load More Products
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick View Modal -->
+    <div class="modal fade" id="quickViewModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Quick View</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="quickViewContent">
+                    <!-- Quick view content will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="cartItems">
+                    <!-- Cart items will be displayed here -->
+                </div>
+                <div class="modal-footer">
+                    <div class="cart-total w-100">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h5>Total: <span id="cartTotal">$0.00</span></h5>
+                            <div>
+                                <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal">Continue Shopping</button>
+                                <button type="button" class="btn btn-primary" onclick="proceedToCheckout()">Checkout</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Search Modal -->
+    <div class="modal fade" id="searchModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Search Products</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="search-box">
+                        <input type="text" class="form-control form-control-lg" placeholder="Search for products..." id="searchInput">
+                        <button class="btn btn-primary" onclick="searchProducts()">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="search-results mt-4" id="searchResults">
+                        <!-- Search results will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <!-- AOS Animation -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Custom JavaScript -->
+    <script>
+        /* =============================================================================
+   KIKKI CLOTHING - Shop Page JavaScript & jQuery
+   ============================================================================= */
+
+// Enhanced Product Data with more variety
+const shopProducts = [
+    {
+        id: 1,
+        name: "Premium Cotton T-Shirt",
+        category: "men",
+        price: 49.99,
+        originalPrice: 69.99,
+        image: "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.5,
+        reviews: 128,
+        badge: "Sale",
+        brand: "kikki",
+        sizes: ["s", "m", "l", "xl"],
+        colors: ["black", "white", "blue"],
+        description: "Ultra-comfortable premium cotton t-shirt perfect for everyday wear. Made from 100% organic cotton with a modern fit.",
+        inStock: true,
+        featured: true
+    },
+    {
+        id: 2,
+        name: "Elegant Summer Dress",
+        category: "women",
+        price: 89.99,
+        originalPrice: 119.99,
+        image: "https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.8,
+        reviews: 95,
+        badge: "New",
+        brand: "premium",
+        sizes: ["xs", "s", "m", "l"],
+        colors: ["red", "blue", "white"],
+        description: "Beautiful flowing summer dress made from breathable fabric. Perfect for casual outings and special occasions.",
+        inStock: true,
+        featured: true
+    },
+    {
+        id: 3,
+        name: "Classic Leather Jacket",
+        category: "men",
+        price: 199.99,
+        originalPrice: 249.99,
+        image: "https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.7,
+        reviews: 76,
+        badge: "Popular",
+        brand: "premium",
+        sizes: ["m", "l", "xl", "xxl"],
+        colors: ["black", "brown"],
+        description: "Timeless leather jacket crafted from genuine leather. A wardrobe essential that never goes out of style.",
+        inStock: true,
+        featured: false
+    },
+    {
+        id: 4,
+        name: "Stylish Handbag",
+        category: "accessories",
+        price: 79.99,
+        originalPrice: 99.99,
+        image: "https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.6,
+        reviews: 142,
+        badge: "Sale",
+        brand: "casual",
+        sizes: ["one-size"],
+        colors: ["black", "brown", "red"],
+        description: "Elegant handbag perfect for any occasion. Features multiple compartments and premium hardware.",
+        inStock: true,
+        featured: true
+    },
+    {
+        id: 5,
+        name: "Casual Denim Jeans",
+        category: "men",
+        price: 69.99,
+        originalPrice: 89.99,
+        image: "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.4,
+        reviews: 203,
+        badge: "Sale",
+        brand: "casual",
+        sizes: ["s", "m", "l", "xl", "xxl"],
+        colors: ["blue", "black"],
+        description: "Comfortable and durable denim jeans for everyday wear. Classic fit with modern styling.",
+        inStock: true,
+        featured: false
+    },
+    {
+        id: 6,
+        name: "Floral Print Blouse",
+        category: "women",
+        price: 59.99,
+        originalPrice: 79.99,
+        image: "https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.3,
+        reviews: 87,
+        badge: "New",
+        brand: "casual",
+        sizes: ["xs", "s", "m", "l", "xl"],
+        colors: ["white", "pink", "blue"],
+        description: "Beautiful floral print blouse perfect for spring and summer. Lightweight and breathable fabric.",
+        inStock: true,
+        featured: true
+    },
+    {
+        id: 7,
+        name: "Designer Sunglasses",
+        category: "accessories",
+        price: 129.99,
+        originalPrice: 159.99,
+        image: "https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.9,
+        reviews: 64,
+        badge: "Trending",
+        brand: "premium",
+        sizes: ["one-size"],
+        colors: ["black", "brown", "gold"],
+        description: "Premium designer sunglasses with UV protection. Stylish frames with high-quality lenses.",
+        inStock: true,
+        featured: false
+    },
+    {
+        id: 8,
+        name: "Cozy Knit Sweater",
+        category: "women",
+        price: 89.99,
+        originalPrice: 109.99,
+        image: "https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.7,
+        reviews: 156,
+        badge: "Popular",
+        brand: "kikki",
+        sizes: ["xs", "s", "m", "l", "xl"],
+        colors: ["white", "gray", "pink"],
+        description: "Warm and cozy knit sweater perfect for cooler weather. Soft fabric with a comfortable fit.",
+        inStock: true,
+        featured: true
+    },
+    {
+        id: 9,
+        name: "Athletic Sneakers",
+        category: "accessories",
+        price: 119.99,
+        originalPrice: 149.99,
+        image: "https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.5,
+        reviews: 234,
+        badge: "Sale",
+        brand: "casual",
+        sizes: ["7", "8", "9", "10", "11"],
+        colors: ["white", "black", "blue"],
+        description: "High-performance athletic sneakers with superior comfort and style. Perfect for workouts and casual wear.",
+        inStock: true,
+        featured: false
+    },
+    {
+        id: 10,
+        name: "Business Suit",
+        category: "men",
+        price: 299.99,
+        originalPrice: 399.99,
+        image: "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.8,
+        reviews: 45,
+        badge: "Premium",
+        brand: "formal",
+        sizes: ["m", "l", "xl", "xxl"],
+        colors: ["black", "navy", "gray"],
+        description: "Professional business suit tailored for the modern gentleman. Premium fabric with impeccable craftsmanship.",
+        inStock: true,
+        featured: true
+    },
+    {
+        id: 11,
+        name: "Cocktail Dress",
+        category: "women",
+        price: 149.99,
+        originalPrice: 199.99,
+        image: "https://images.pexels.com/photos/996329/pexels-photo-996329.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.6,
+        reviews: 78,
+        badge: "New",
+        brand: "formal",
+        sizes: ["xs", "s", "m", "l"],
+        colors: ["black", "red", "navy"],
+        description: "Stunning cocktail dress perfect for evening events. Elegant design with flattering silhouette.",
+        inStock: true,
+        featured: true
+    },
+    {
+        id: 12,
+        name: "Leather Belt",
+        category: "accessories",
+        price: 39.99,
+        originalPrice: 59.99,
+        image: "https://images.pexels.com/photos/1040945/pexels-photo-1040945.jpeg?auto=compress&cs=tinysrgb&w=400",
+        rating: 4.4,
+        reviews: 167,
+        badge: "Sale",
+        brand: "casual",
+        sizes: ["s", "m", "l", "xl"],
+        colors: ["black", "brown"],
+        description: "Premium leather belt with classic buckle. Essential accessory for any wardrobe.",
+        inStock: true,
+        featured: false
+    }
+];
+
+// Global variables
+let filteredProducts = [...shopProducts];
+let currentPage = 1;
+let productsPerPage = 12;
+let currentView = 'grid';
+let currentSort = 'default';
+let currentFilters = {
+    category: 'all',
+    priceRange: { min: 0, max: 500 },
+    sizes: [],
+    colors: [],
+    brands: [],
+    rating: null
+};
+
+// Shopping Cart
+let cart = JSON.parse(localStorage.getItem('kikkiCart')) || [];
+
+// Wishlist
+let wishlist = JSON.parse(localStorage.getItem('kikkiWishlist')) || [];
+
+/* =============================================================================
+   DOCUMENT READY
+   ============================================================================= */
+
+$(document).ready(function() {
+    // Initialize AOS animations
+    AOS.init({
+        duration: 1000,
+        once: true,
+        offset: 100
+    });
+    
+    // Initialize components
+    initializeNavigation();
+    initializeFilters();
+    initializeProductGrid();
+    initializeModals();
+    initializeScrollEffects();
+    updateCartCount();
+    
+    // Load initial products
+    applyFiltersAndSort();
+    
+    console.log('KIKKI Clothing Shop page initialized successfully!');
+});
+
+/* =============================================================================
+   NAVIGATION
+   ============================================================================= */
+
+function initializeNavigation() {
+    // Navbar scroll effect
+    $(window).scroll(function() {
+        if ($(this).scrollTop() > 100) {
+            $('#mainNav').addClass('scrolled');
+        } else {
+            $('#mainNav').removeClass('scrolled');
+        }
+    });
+    
+    // Smooth scrolling for anchor links
+    $('a[href^="#"]').on('click', function(event) {
+        var target = $($(this).attr('href'));
+        if (target.length) {
+            event.preventDefault();
+            $('html, body').animate({
+                scrollTop: target.offset().top - 100
+            }, 1000);
+        }
+    });
+    
+    // Mobile menu close on link click
+    $('.navbar-nav .nav-link').on('click', function() {
+        if ($(window).width() < 992) {
+            $('.navbar-collapse').collapse('hide');
+        }
+    });
+}
+
+/* =============================================================================
+   FILTERS INITIALIZATION
+   ============================================================================= */
+
+function initializeFilters() {
+    // Category filter tabs
+    $('.filter-tab').on('click', function() {
+        const filter = $(this).data('filter');
+        $('.filter-tab').removeClass('active');
+        $(this).addClass('active');
+        currentFilters.category = filter;
+        currentPage = 1;
+        applyFiltersAndSort();
+    });
+    
+    // Sort dropdown
+    $('#sortSelect').on('change', function() {
+        currentSort = $(this).val();
+        applyFiltersAndSort();
+    });
+    
+    // View toggle
+    $('.view-btn').on('click', function() {
+        const view = $(this).data('view');
+        $('.view-btn').removeClass('active');
+        $(this).addClass('active');
+        currentView = view;
+        updateProductGrid();
+    });
+    
+    // Filter toggle for mobile
+    $('#filterToggle').on('click', function() {
+        $('#shopSidebar').toggleClass('show');
+    });
+    
+    // Price range sliders
+    $('#minPrice, #maxPrice').on('input', function() {
+        updatePriceRange();
+    });
+    
+    $('#minPriceInput, #maxPriceInput').on('change', function() {
+        updatePriceInputs();
+    });
+    
+    // Size filters
+    $('.size-option input').on('change', function() {
+        updateSizeFilters();
+    });
+    
+    // Color filters
+    $('.color-option').on('click', function() {
+        $(this).toggleClass('selected');
+        updateColorFilters();
+    });
+    
+    // Brand filters
+    $('.brand-option input').on('change', function() {
+        updateBrandFilters();
+    });
+    
+    // Rating filters
+    $('.rating-option input').on('change', function() {
+        currentFilters.rating = $(this).val();
+        applyFiltersAndSort();
+    });
+    
+    // Clear filters
+    $('#clearFilters').on('click', function() {
+        clearAllFilters();
+    });
+}
+
+function updatePriceRange() {
+    const minPrice = parseInt($('#minPrice').val());
+    const maxPrice = parseInt($('#maxPrice').val());
+    
+    $('#minPriceInput').val(minPrice);
+    $('#maxPriceInput').val(maxPrice);
+    
+    currentFilters.priceRange = { min: minPrice, max: maxPrice };
+    applyFiltersAndSort();
+}
+
+function updatePriceInputs() {
+    const minPrice = parseInt($('#minPriceInput').val());
+    const maxPrice = parseInt($('#maxPriceInput').val());
+    
+    $('#minPrice').val(minPrice);
+    $('#maxPrice').val(maxPrice);
+    
+    currentFilters.priceRange = { min: minPrice, max: maxPrice };
+    applyFiltersAndSort();
+}
+
+function updateSizeFilters() {
+    currentFilters.sizes = [];
+    $('.size-option input:checked').each(function() {
+        currentFilters.sizes.push($(this).val());
+    });
+    applyFiltersAndSort();
+}
+
+function updateColorFilters() {
+    currentFilters.colors = [];
+    $('.color-option.selected').each(function() {
+        currentFilters.colors.push($(this).data('color'));
+    });
+    applyFiltersAndSort();
+}
+
+function updateBrandFilters() {
+    currentFilters.brands = [];
+    $('.brand-option input:checked').each(function() {
+        currentFilters.brands.push($(this).val());
+    });
+    applyFiltersAndSort();
+}
+
+function clearAllFilters() {
+    // Reset all filter inputs
+    $('.filter-tab').removeClass('active');
+    $('.filter-tab[data-filter="all"]').addClass('active');
+    $('#sortSelect').val('default');
+    $('#minPrice').val(0);
+    $('#maxPrice').val(500);
+    $('#minPriceInput').val(0);
+    $('#maxPriceInput').val(500);
+    $('.size-option input').prop('checked', false);
+    $('.color-option').removeClass('selected');
+    $('.brand-option input').prop('checked', false);
+    $('.rating-option input').prop('checked', false);
+    
+    // Reset filter variables
+    currentFilters = {
+        category: 'all',
+        priceRange: { min: 0, max: 500 },
+        sizes: [],
+        colors: [],
+        brands: [],
+        rating: null
+    };
+    currentSort = 'default';
+    currentPage = 1;
+    
+    applyFiltersAndSort();
+    showNotification('All filters cleared!', 'info');
+}
+
+/* =============================================================================
+   PRODUCT GRID
+   ============================================================================= */
+
+function initializeProductGrid() {
+    // Load more button
+    $('#loadMoreBtn').on('click', function() {
+        loadMoreProducts();
+    });
+}
+
+function applyFiltersAndSort() {
+    // Start with all products
+    filteredProducts = [...shopProducts];
+    
+    // Apply category filter
+    if (currentFilters.category !== 'all') {
+        if (currentFilters.category === 'sale') {
+            filteredProducts = filteredProducts.filter(product => 
+                product.originalPrice && product.originalPrice > product.price
+            );
+        } else {
+            filteredProducts = filteredProducts.filter(product => 
+                product.category === currentFilters.category
+            );
+        }
+    }
+    
+    // Apply price range filter
+    filteredProducts = filteredProducts.filter(product => 
+        product.price >= currentFilters.priceRange.min && 
+        product.price <= currentFilters.priceRange.max
+    );
+    
+    // Apply size filter
+    if (currentFilters.sizes.length > 0) {
+        filteredProducts = filteredProducts.filter(product => 
+            product.sizes.some(size => currentFilters.sizes.includes(size))
+        );
+    }
+    
+    // Apply color filter
+    if (currentFilters.colors.length > 0) {
+        filteredProducts = filteredProducts.filter(product => 
+            product.colors.some(color => currentFilters.colors.includes(color))
+        );
+    }
+    
+    // Apply brand filter
+    if (currentFilters.brands.length > 0) {
+        filteredProducts = filteredProducts.filter(product => 
+            currentFilters.brands.includes(product.brand)
+        );
+    }
+    
+    // Apply rating filter
+    if (currentFilters.rating) {
+        filteredProducts = filteredProducts.filter(product => 
+            product.rating >= parseFloat(currentFilters.rating)
+        );
+    }
+    
+    // Apply sorting
+    applySorting();
+    
+    // Update display
+    updateProductGrid();
+    updateResultsInfo();
+}
+
+function applySorting() {
+    switch (currentSort) {
+        case 'price-low':
+            filteredProducts.sort((a, b) => a.price - b.price);
+            break;
+        case 'price-high':
+            filteredProducts.sort((a, b) => b.price - a.price);
+            break;
+        case 'name':
+            filteredProducts.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+        case 'rating':
+            filteredProducts.sort((a, b) => b.rating - a.rating);
+            break;
+        case 'newest':
+            filteredProducts.sort((a, b) => b.id - a.id);
+            break;
+        default:
+            // Default sorting (featured first, then by ID)
+            filteredProducts.sort((a, b) => {
+                if (a.featured && !b.featured) return -1;
+                if (!a.featured && b.featured) return 1;
+                return a.id - b.id;
+            });
+    }
+}
+
+function updateProductGrid() {
+    const productsGrid = $('#productsGrid');
+    const startIndex = (currentPage - 1) * productsPerPage;
+    const endIndex = startIndex + productsPerPage;
+    const productsToShow = filteredProducts.slice(0, endIndex);
+    
+    // Update grid class based on view
+    productsGrid.removeClass('list-view');
+    if (currentView === 'list') {
+        productsGrid.addClass('list-view');
+    }
+    
+    // Clear and populate grid
+    productsGrid.empty();
+    
+    if (productsToShow.length === 0) {
+        productsGrid.html(`
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-search fa-3x text-muted mb-3"></i>
+                <h4>No products found</h4>
+                <p class="text-muted">Try adjusting your filters or search criteria</p>
+                <button class="btn btn-primary" onclick="clearAllFilters()">Clear Filters</button>
+            </div>
+        `);
+        return;
+    }
+    
+    productsToShow.forEach((product, index) => {
+        const productCard = createProductCard(product, index);
+        productsGrid.append(productCard);
+    });
+    
+    // Show/hide load more button
+    if (endIndex >= filteredProducts.length) {
+        $('#loadMoreBtn').hide();
+    } else {
+        $('#loadMoreBtn').show();
+    }
+    
+    // Refresh AOS animations
+    AOS.refresh();
+}
+
+function createProductCard(product, index) {
+    const stars = generateStars(product.rating);
+    const delay = (index % 4) * 100;
+    const discountPercent = product.originalPrice ? 
+        Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100) : 0;
+    
+    return `
+        <div class="product-card" data-product-id="${product.id}" data-aos="fade-up" data-aos-delay="${delay}">
+            <div class="product-image">
+                <img src="${product.image}" alt="${product.name}" class="img-fluid">
+                <div class="product-overlay">
+                    <button class="product-action" onclick="quickView(${product.id})" title="Quick View">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button class="product-action" onclick="addToCart(${product.id})" title="Add to Cart">
+                        <i class="fas fa-shopping-cart"></i>
+                    </button>
+                    <button class="product-action" onclick="toggleWishlist(${product.id})" title="Add to Wishlist">
+                        <i class="fas fa-heart ${isInWishlist(product.id) ? 'text-danger' : ''}"></i>
+                    </button>
+                </div>
+                ${product.badge ? `<div class="product-badge ${product.badge.toLowerCase()}">${product.badge}</div>` : ''}
+                ${discountPercent > 0 ? `<div class="product-badge sale" style="top: 50px;">-${discountPercent}%</div>` : ''}
+            </div>
+            <div class="product-content">
+                <div class="product-info">
+                    <div class="product-category">${product.category}</div>
+                    <h4 class="product-title">${product.name}</h4>
+                    <div class="product-price">
+                        <span class="current-price">$${product.price.toFixed(2)}</span>
+                        ${product.originalPrice ? `<span class="original-price">$${product.originalPrice.toFixed(2)}</span>` : ''}
+                    </div>
+                    <div class="product-rating">
+                        <div class="stars">${stars}</div>
+                        <span class="rating-text">(${product.reviews})</span>
+                    </div>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-add-cart" onclick="addToCart(${product.id})">
+                        <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                    </button>
+                    <button class="btn-wishlist" onclick="toggleWishlist(${product.id})">
+                        <i class="fas fa-heart ${isInWishlist(product.id) ? 'text-danger' : ''}"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+function generateStars(rating) {
+    let stars = '';
+    for (let i = 1; i <= 5; i++) {
+        if (i <= rating) {
+            stars += '<i class="fas fa-star"></i>';
+        } else if (i - 0.5 <= rating) {
+            stars += '<i class="fas fa-star-half-alt"></i>';
+        } else {
+            stars += '<i class="far fa-star"></i>';
+        }
+    }
+    return stars;
+}
+
+function updateResultsInfo() {
+    const totalProducts = filteredProducts.length;
+    const startIndex = (currentPage - 1) * productsPerPage + 1;
+    const endIndex = Math.min(currentPage * productsPerPage, totalProducts);
+    
+    $('#showingCount').text(`${startIndex}-${endIndex}`);
+    $('#totalCount').text(totalProducts);
+    $('#totalProducts').text(`${totalProducts}+`);
+}
+
+function loadMoreProducts() {
+    const btn = $('#loadMoreBtn');
+    const originalText = btn.html();
+    
+    btn.html('<i class="fas fa-spinner fa-spin me-2"></i>Loading...').prop('disabled', true);
+    
+    setTimeout(() => {
+        currentPage++;
+        updateProductGrid();
+        updateResultsInfo();
+        
+        btn.html(originalText).prop('disabled', false);
+        showNotification('More products loaded!', 'success');
+    }, 1000);
+}
+
+/* =============================================================================
+   SHOPPING CART
+   ============================================================================= */
+
+function addToCart(productId) {
+    const product = shopProducts.find(p => p.id === productId);
+    if (!product) return;
+    
+    const existingItem = cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            quantity: 1
+        });
+    }
+    
+    saveCart();
+    updateCartCount();
+    showNotification(`${product.name} added to cart!`, 'success');
+    
+    // Add animation to cart icon
+    $('.nav-icon .fa-shopping-bag').parent().addClass('animate__animated animate__bounce');
+    setTimeout(() => {
+        $('.nav-icon .fa-shopping-bag').parent().removeClass('animate__animated animate__bounce');
+    }, 1000);
+}
+
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    saveCart();
+    updateCartCount();
+    updateCartDisplay();
+    showNotification('Item removed from cart', 'info');
+}
+
+function updateQuantity(productId, newQuantity) {
+    if (newQuantity <= 0) {
+        removeFromCart(productId);
+        return;
+    }
+    
+    const item = cart.find(item => item.id === productId);
+    if (item) {
+        item.quantity = newQuantity;
+        saveCart();
+        updateCartCount();
+        updateCartDisplay();
+    }
+}
+
+function updateCartCount() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    $('.cart-count').text(totalItems);
+    
+    if (totalItems > 0) {
+        $('.cart-count').show();
+    } else {
+        $('.cart-count').hide();
+    }
+}
+
+function updateCartDisplay() {
+    const cartItems = $('#cartItems');
+    const cartTotal = $('#cartTotal');
+    
+    if (cart.length === 0) {
+        cartItems.html(`
+            <div class="text-center py-5">
+                <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+                <h5>Your cart is empty</h5>
+                <p class="text-muted">Add some products to get started!</p>
+            </div>
+        `);
+        cartTotal.text('$0.00');
+        return;
+    }
+    
+    let itemsHtml = '';
+    let total = 0;
+    
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        
+        itemsHtml += `
+            <div class="cart-item">
+                <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                <div class="cart-item-details flex-grow-1">
+                    <h6>${item.name}</h6>
+                    <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+                </div>
+                <div class="quantity-controls">
+                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity - 1})">
+                        <i class="fas fa-minus"></i>
+                    </button>
+                    <span class="mx-2">${item.quantity}</span>
+                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, ${item.quantity + 1})">
+                        <i class="fas fa-plus"></i>
+                    </button>
+                </div>
+                <button class="btn btn-outline-danger btn-sm ms-3" onclick="removeFromCart(${item.id})">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `;
+    });
+    
+    cartItems.html(itemsHtml);
+    cartTotal.text(`$${total.toFixed(2)}`);
+}
+
+function saveCart() {
+    localStorage.setItem('kikkiCart', JSON.stringify(cart));
+}
+
+function proceedToCheckout() {
+    if (cart.length === 0) {
+        showNotification('Your cart is empty!', 'warning');
+        return;
+    }
+    
+    showNotification('Redirecting to secure checkout...', 'info');
+    
+    setTimeout(() => {
+        showNotification('Thank you for your purchase! Order confirmation will be sent to your email.', 'success');
+        cart = [];
+        saveCart();
+        updateCartCount();
+        updateCartDisplay();
+        $('#cartModal').modal('hide');
+    }, 2000);
+}
+
+/* =============================================================================
+   WISHLIST
+   ============================================================================= */
+
+function toggleWishlist(productId) {
+    const product = shopProducts.find(p => p.id === productId);
+    if (!product) return;
+    
+    const existingIndex = wishlist.findIndex(item => item.id === productId);
+    
+    if (existingIndex > -1) {
+        wishlist.splice(existingIndex, 1);
+        showNotification(`${product.name} removed from wishlist`, 'info');
+    } else {
+        wishlist.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image
+        });
+        showNotification(`${product.name} added to wishlist!`, 'success');
+    }
+    
+    localStorage.setItem('kikkiWishlist', JSON.stringify(wishlist));
+    
+    // Update heart icons
+    $(`.product-card[data-product-id="${productId}"] .fa-heart`).toggleClass('text-danger');
+}
+
+function isInWishlist(productId) {
+    return wishlist.some(item => item.id === productId);
+}
+
+/* =============================================================================
+   MODALS
+   ============================================================================= */
+
+function initializeModals() {
+    // Search modal
+    $('#searchBtn').click(function() {
+        $('#searchModal').modal('show');
+        setTimeout(() => {
+            $('#searchInput').focus();
+        }, 500);
+    });
+    
+    // Cart modal
+    $('#cartBtn').click(function() {
+        updateCartDisplay();
+        $('#cartModal').modal('show');
+    });
+    
+    // Search functionality
+    $('#searchInput').on('keyup', function() {
+        const query = $(this).val().toLowerCase();
+        if (query.length > 2) {
+            searchProducts(query);
+        } else {
+            $('#searchResults').empty();
+        }
+    });
+}
+
+function searchProducts(query = null) {
+    if (!query) {
+        query = $('#searchInput').val().toLowerCase();
+    }
+    
+    const results = shopProducts.filter(product => 
+        product.name.toLowerCase().includes(query) ||
+        product.category.toLowerCase().includes(query) ||
+        product.description.toLowerCase().includes(query)
+    );
+    
+    const resultsContainer = $('#searchResults');
+    
+    if (results.length === 0) {
+        resultsContainer.html(`
+            <div class="text-center py-4">
+                <i class="fas fa-search fa-2x text-muted mb-3"></i>
+                <p>No products found for "${query}"</p>
+            </div>
+        `);
+        return;
+    }
+    
+    let resultsHtml = '<div class="row">';
+    results.forEach(product => {
+        resultsHtml += `
+            <div class="col-md-6 mb-3">
+                <div class="d-flex align-items-center p-2 border rounded">
+                    <img src="${product.image}" alt="${product.name}" width="60" height="60" class="rounded me-3">
+                    <div>
+                        <h6 class="mb-1">${product.name}</h6>
+                        <p class="mb-1 text-muted small">${product.category}</p>
+                        <strong class="text-primary">$${product.price.toFixed(2)}</strong>
+                    </div>
+                </div>
+            </div>
+        `;
+    });
+    resultsHtml += '</div>';
+    
+    resultsContainer.html(resultsHtml);
+}
+
+function quickView(productId) {
+    const product = shopProducts.find(p => p.id === productId);
+    if (!product) return;
+    
+    const modalContent = `
+        <div class="row">
+            <div class="col-md-6">
+                <img src="${product.image}" alt="${product.name}" class="img-fluid rounded">
+            </div>
+            <div class="col-md-6">
+                <div class="product-category text-muted">${product.category.toUpperCase()}</div>
+                <h3 class="mb-3">${product.name}</h3>
+                <div class="product-rating mb-3">
+                    <div class="stars text-warning">${generateStars(product.rating)}</div>
+                    <span class="ms-2">(${product.reviews} reviews)</span>
+                </div>
+                <div class="price mb-3">
+                    <span class="h4 text-primary">$${product.price.toFixed(2)}</span>
+                    ${product.originalPrice ? `<span class="text-muted ms-2"><del>$${product.originalPrice.toFixed(2)}</del></span>` : ''}
+                </div>
+                <p class="mb-4">${product.description}</p>
+                
+                <div class="mb-3">
+                    <h6>Available Sizes:</h6>
+                    <div class="size-options">
+                        ${product.sizes.map(size => `<span class="badge bg-light text-dark me-2">${size.toUpperCase()}</span>`).join('')}
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <h6>Available Colors:</h6>
+                    <div class="color-options">
+                        ${product.colors.map(color => `<span class="color-dot me-2" style="background: ${getColorCode(color)}; width: 20px; height: 20px; border-radius: 50%; display: inline-block; border: 1px solid #ddd;" title="${color}"></span>`).join('')}
+                    </div>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary btn-lg" onclick="addToCart(${product.id}); $('#quickViewModal').modal('hide');">
+                        <i class="fas fa-shopping-cart me-2"></i>Add to Cart
+                    </button>
+                    <button class="btn btn-outline-secondary" onclick="toggleWishlist(${product.id})">
+                        <i class="fas fa-heart me-2"></i>Add to Wishlist
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    $('#quickViewContent').html(modalContent);
+    $('#quickViewModal').modal('show');
+}
+
+function getColorCode(colorName) {
+    const colorMap = {
+        'black': '#000000',
+        'white': '#ffffff',
+        'red': '#e74c3c',
+        'blue': '#3498db',
+        'green': '#2ecc71',
+        'yellow': '#f1c40f',
+        'purple': '#9b59b6',
+        'orange': '#e67e22',
+        'brown': '#8b4513',
+        'gray': '#95a5a6',
+        'pink': '#e91e63',
+        'navy': '#2c3e50',
+        'gold': '#f39c12'
+    };
+    return colorMap[colorName] || '#cccccc';
+}
+
+/* =============================================================================
+   SCROLL EFFECTS
+   ============================================================================= */
+
+function initializeScrollEffects() {
+    // Back to top button
+    $(window).scroll(function() {
+        if ($(this).scrollTop() > 300) {
+            $('#backToTop').addClass('show');
+        } else {
+            $('#backToTop').removeClass('show');
+        }
+    });
+    
+    $('#backToTop').click(function() {
+        $('html, body').animate({
+            scrollTop: 0
+        }, 1000);
+    });
+    
+    // Sticky sidebar on desktop
+    if ($(window).width() > 992) {
+        $(window).scroll(function() {
+            const scrollTop = $(this).scrollTop();
+            const sidebar = $('.shop-sidebar');
+            const sidebarTop = sidebar.offset().top - 100;
+            
+            if (scrollTop > sidebarTop) {
+                sidebar.addClass('sticky');
+            } else {
+                sidebar.removeClass('sticky');
+            }
+        });
+    }
+}
+
+/* =============================================================================
+   NOTIFICATIONS
+   ============================================================================= */
+
+function showNotification(message, type = 'info') {
+    const alertClass = {
+        'success': 'alert-success',
+        'error': 'alert-danger',
+        'warning': 'alert-warning',
+        'info': 'alert-info'
+    };
+    
+    const icon = {
+        'success': 'fas fa-check-circle',
+        'error': 'fas fa-exclamation-triangle',
+        'warning': 'fas fa-exclamation-circle',
+        'info': 'fas fa-info-circle'
+    };
+    
+    const notification = $(`
+        <div class="alert ${alertClass[type]} alert-dismissible fade show position-fixed" 
+             style="top: 100px; right: 20px; z-index: 9999; min-width: 300px;" role="alert">
+            <i class="${icon[type]} me-2"></i>
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    `);
+    
+    $('body').append(notification);
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        notification.alert('close');
+    }, 5000);
+}
+
+/* =============================================================================
+   UTILITY FUNCTIONS
+   ============================================================================= */
+
+// Format currency
+function formatCurrency(amount) {
+    return new Intl.NumberFormat('en-US', {
+        style: 'currency',
+        currency: 'USD'
+    }).format(amount);
+}
+
+// Debounce function for search
+function debounce(func, wait, immediate) {
+    var timeout;
+    return function() {
+        var context = this, args = arguments;
+        var later = function() {
+            timeout = null;
+            if (!immediate) func.apply(context, args);
+        };
+        var callNow = immediate && !timeout;
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+        if (callNow) func.apply(context, args);
+    };
+}
+
+// Track product views for analytics
+function trackProductView(product) {
+    console.log('Product viewed:', product.name);
+    // Here you would typically send data to analytics service
+}
+
+// Track add to cart events
+function trackAddToCart(product) {
+    console.log('Product added to cart:', product.name);
+    // Here you would typically send data to analytics service
+}
+
+// Performance optimization: Lazy load images
+function initializeLazyLoading() {
+    if ('IntersectionObserver' in window) {
+        const imageObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    img.src = img.dataset.src;
+                    img.classList.remove('lazy');
+                    imageObserver.unobserve(img);
+                }
+            });
+        });
+        
+        document.querySelectorAll('img[data-src]').forEach(img => {
+            imageObserver.observe(img);
+        });
+    }
+}
+
+// Initialize when DOM is ready
+$(document).ready(function() {
+    initializeLazyLoading();
+});
+
+console.log('KIKKI Clothing Shop JavaScript loaded successfully! 🛍️');
+    </script>
+</body>
+</html>
